@@ -8,3 +8,6 @@ scripts/.cache/
 test-results/
 playwright-report/
 .playwright-mcp/
+
+# Personal Claude Code settings for this repo
+.claude/settings.local.json

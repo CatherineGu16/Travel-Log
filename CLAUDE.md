@@ -19,6 +19,19 @@ npx playwright test  # e2e, desktop Chrome + iPhone (builds first; ~1.5 min). -g
 npm run data:map     # rebuild bundled map/search data (--only=world-cities, places or airports for one file)
 ```
 
+## How much to test (keep sessions cheap)
+
+- **While working:** `npx tsc -b`, `npm run lint`, the unit tests for what you touched
+  (`npx vitest run src/lib/<file>`), and only the e2e tests for that feature
+  (`npx playwright test -g "name"` or `e2e/<file>.spec.ts`).
+- **Full suite** (`npx vitest run` + `npx playwright test`): once, before a commit that changes
+  behavior, or when asked. Not after every edit.
+- **Screenshots:** only when the change is visual and the user wants it checked, or for a new
+  layout; one phone and one desktop shot, not every state.
+- **A timeout in a test that wasn't touched**: rerun just that test (with `--timeout=90000` if the
+  machine is busy) before investigating.
+- Don't read whole large files when a `grep -n` / line range will do (`TripForm.tsx` is ~1,000 lines).
+
 ## Don't open (big generated data; ask before reading)
 
 `src/data/us-places.json` (1.2 MB), `src/data/world-cities.json` (1.5 MB), `airports.json`, `place-fixes.json`, `park-hikes.json`,
