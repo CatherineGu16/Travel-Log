@@ -185,7 +185,7 @@ export function AchievementsSection({ data }: { data: TravelData }) {
             <h3 className="mb-2 text-sm font-bold text-muted">
               <span aria-hidden>{CATEGORY_ICONS[category]}</span> {category}
             </h3>
-            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {items.map((s) => (
                 <AchievementCard key={s.achievement.id} status={s} />
               ))}

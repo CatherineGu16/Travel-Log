@@ -103,7 +103,8 @@ export function YouPage({
 
   return (
     <div className="mx-auto w-full max-w-6xl px-3 pt-[calc(env(safe-area-inset-top)+1.25rem)] pb-10 sm:px-6 sm:pt-5 md:grid md:grid-cols-[15rem_minmax(0,1fr)] md:gap-8 md:pt-8 lg:grid-cols-[17rem_minmax(0,1fr)]">
-      <aside className="md:sticky md:top-6 md:self-start">
+      {/* Phones: the aside lets go of its box so the tabs can stay at the top as the page scrolls. */}
+      <aside className="max-md:contents md:sticky md:top-6 md:self-start">
         <section aria-label="Your profile" className="flex items-center gap-4 md:flex-col md:items-start">
           <span className="md:hidden">
             <ProfileAvatar data={data} size={72} />
@@ -140,7 +141,12 @@ export function YouPage({
           </div>
         </section>
 
-        <nav aria-label="You sections" className="-mx-3 mt-5 overflow-x-auto border-b border-line px-3 [scrollbar-width:none] md:mx-0 md:mt-6 md:border-0 md:px-0">
+        {/* Phones: covers the status bar in the installed app, so pages don't show through above the stuck tabs. */}
+        <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-20 h-[env(safe-area-inset-top)] bg-bg md:hidden" />
+        <nav
+          aria-label="You sections"
+          className="sticky top-[env(safe-area-inset-top)] z-20 -mx-3 mt-5 overflow-x-auto border-b border-line bg-bg px-3 [scrollbar-width:none] sm:-mx-6 sm:px-6 md:static md:z-auto md:mx-0 md:mt-6 md:border-0 md:bg-transparent md:px-0"
+        >
           <ul className="flex md:flex-col md:gap-0.5">
             {SECTIONS.map((s) => {
               const current = s.id === section
